@@ -303,5 +303,9 @@
       "**Org-specific CLIs**: None configured"
     ]
   },
+  "env": {
+    "SUDO_ASKPASS": "/home/usr/.local/bin/askpass-kitty",
+    "LAST30DAYS_MEMORY_DIR": "/home/usr/Documents/research/last30days"
+  },
   "model": "opus"
 }

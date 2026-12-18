@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Audit installed packages: repo packages with a CVE fix available (arch-audit, Arch Security Team data)
+# and risk signals for AUR packages, which no CVE tracker covers.
+# Exit 1 when anything is flagged.
+set -euo pipefail
+
+# stdin: "name version" lines (pacman -Qm). $1: AUR RPC v5 info JSON. $2: now (epoch seconds).
+flag_packages() {
+    local rpc=$1 now=$2 name ver info maint ood votes first aurver flags
+    while read -r name ver; do
+        info=$(jq -c --arg n "$name" '.results[] | select(.Name == $n)' <<<"$rpc")
+        if [[ -z $info ]]; then
+            echo "$name $ver: NOT IN AUR (removed, renamed, or moved to the official repos: find out which)"
+            continue
+        fi
+        IFS=$'\t' read -r maint ood votes first aurver < <(jq -r \
+            '[.Maintainer // "-", (.OutOfDate // "-" | tostring), .NumVotes, .FirstSubmitted, .Version] | @tsv' <<<"$info")
+        flags=()
+        # Orphans can be adopted by anyone, who can then push a malicious update.
+        [[ $maint == - ]] && flags+=("orphaned")
+        [[ $ood != - ]] && flags+=("flagged out-of-date")
+        (( $(vercmp "$aurver" "$ver") > 0 )) && flags+=("update $aurver available")
+        (( now - first < 90 * 86400 )) && flags+=("new package (<90 days)")
+        (( votes < 10 )) && flags+=("$votes votes")
+        (( ${#flags[@]} )) && echo "$name $ver: $(IFS=,; echo "${flags[*]}")"
+    done
+    return 0
+}
+
+main() {
+    local status=0 pkgs query rpc out
+    echo '==> repo packages with a CVE fix available (arch-audit -u)'
+    if command -v arch-audit >/dev/null; then
+        out=$(arch-audit -u)
+        if [[ -n $out ]]; then echo "$out"; status=1; else echo 'none'; fi
+    else
+        echo 'arch-audit is not installed: sudo pacman -S arch-audit'
+        status=1
+    fi
+
+    echo '==> AUR packages with risk signals'
+    pkgs=$(pacman -Qm)
+    query=$(cut -d' ' -f1 <<<"$pkgs" | sed 's/^/arg[]=/' | paste -sd'&')
+    rpc=$(curl -fsS --max-time 30 "https://aur.archlinux.org/rpc/v5/info?$query")
+    out=$(flag_packages "$rpc" "$(date +%s)" <<<"$pkgs")
+    if [[ -n $out ]]; then echo "$out"; status=1; else echo 'none'; fi
+    echo 'Before installing or updating an AUR package, read its PKGBUILD diff (paru shows it unless --skipreview).'
+    return "$status"
+}
+
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then main "$@"; fi

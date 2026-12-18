@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# sudo askpass (SUDO_ASKPASS): reads the password in a floating, transparent kitty window.
+# niri floats it through the app-id="askpass" rule in ~/.config/niri/cfg/rules.kdl.
+# Prints the password on stdout as sudo expects; exits 1 if the window is closed without one.
+set -euo pipefail
+umask 077
+# XDG_RUNTIME_DIR is a per-user tmpfs (mode 700): the password never touches the disk.
+pw_file=$(mktemp "${XDG_RUNTIME_DIR:?}/askpass.XXXXXX")
+trap 'rm -f "$pw_file"' EXIT
+
+kitty --class askpass --title "sudo" -o confirm_os_window_close=0 \
+    -o window_padding_width="12 18" -o background_opacity=0.92 \
+    bash -c 'read -rsp "$1" pw && printf "%s\n" "$pw" > "$2"' _ "${1:-Password: }" "$pw_file"
+
+[[ -s $pw_file ]] || exit 1
+cat "$pw_file"
