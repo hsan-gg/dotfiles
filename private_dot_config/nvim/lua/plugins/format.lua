@@ -9,6 +9,7 @@ require("conform").setup({
     lua             = { "stylua" },
     c               = { "clang_format" },
     cpp             = { "clang_format" },
+    rust            = { "rustfmt" },
     javascript      = { "prettier" },
     javascriptreact = { "prettier" },
     typescript      = { "prettier" },

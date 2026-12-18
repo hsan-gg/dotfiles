@@ -5,8 +5,6 @@ vim.pack.add({
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
--- Formatting is handled by conform.nvim (plugins/format.lua)
-
 -- ========================================
 -- Server configs (only put overrides here)
 -- ========================================
@@ -31,6 +29,11 @@ local servers = {
   bashls = {},
   clangd = {},
   jsonls = {},
+  rust_analyzer = {
+    settings = {
+      ["rust-analyzer"] = { check = { command = "clippy" } },
+    },
+  },
 }
 
 for name, opts in pairs(servers) do

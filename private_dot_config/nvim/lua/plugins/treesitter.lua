@@ -2,8 +2,6 @@ vim.pack.add({
   "https://github.com/nvim-treesitter/nvim-treesitter",
 })
 
--- nvim-treesitter `main` branch API (the old `nvim-treesitter.configs` module no longer exists).
--- Building parsers needs the `tree-sitter` CLI (pacman -S tree-sitter-cli) and a C compiler.
 local ts = require("nvim-treesitter")
 local can_build = vim.fn.executable("tree-sitter") == 1
 
@@ -13,7 +11,7 @@ local wanted = {
 }
 
 if can_build then
-  ts.install(wanted) -- async; already-installed parsers are skipped
+  ts.install(wanted)
 else
   vim.notify_once("treesitter: install tree-sitter-cli to build parsers", vim.log.levels.WARN)
 end
@@ -26,7 +24,6 @@ end
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(ev)
     local lang = vim.treesitter.language.get_lang(ev.match) or ev.match
-    -- auto-install parsers for other languages on first open
     if can_build and available[lang] and not vim.list_contains(ts.get_installed(), lang) then
       ts.install(lang)
     end

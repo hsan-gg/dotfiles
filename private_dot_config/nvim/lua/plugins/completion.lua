@@ -27,6 +27,16 @@ cmp.setup({
     }),
   }),
 
+  -- show only the name and kind: no signatures, no docs popup
+  formatting = {
+    fields = { "abbr", "kind" },
+  },
+
+  window = {
+    completion = cmp.config.window.bordered(),
+    documentation = cmp.config.disable,
+  },
+
   sources = cmp.config.sources({
     { name = "nvim_lsp" },
     { name = "path" },
