@@ -33,3 +33,6 @@
 	gpgsign = true
 [gpg "ssh"]
 	allowedSignersFile = /home/usr/.ssh/allowed_signers
+[hook "gitleaks"]
+	event = pre-commit
+	command = gitleaks git --pre-commit --staged --redact --no-banner --log-level warn
