@@ -1,0 +1,126 @@
+[Default Applications]
+# Web
+text/html=firefox.desktop
+application/xhtml+xml=firefox.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+x-scheme-handler/about=firefox.desktop
+x-scheme-handler/unknown=firefox.desktop
+x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+
+# Folders
+inode/directory=org.gnome.Nautilus.desktop
+
+# Markdown
+text/markdown=org.gnome.gitlab.somas.Apostrophe.desktop
+text/x-markdown=org.gnome.gitlab.somas.Apostrophe.desktop
+
+# Documents: Papers, Firefox as fallback
+application/pdf=org.gnome.Papers.desktop;firefox.desktop;
+image/vnd.djvu=org.gnome.Papers.desktop
+application/vnd.comicbook+zip=org.gnome.Papers.desktop
+application/vnd.comicbook-rar=org.gnome.Papers.desktop
+
+# Images: Loupe
+image/png=org.gnome.Loupe.desktop
+image/jpeg=org.gnome.Loupe.desktop
+image/webp=org.gnome.Loupe.desktop
+image/gif=org.gnome.Loupe.desktop
+image/svg+xml=org.gnome.Loupe.desktop
+image/heif=org.gnome.Loupe.desktop
+image/avif=org.gnome.Loupe.desktop
+image/jxl=org.gnome.Loupe.desktop
+image/bmp=org.gnome.Loupe.desktop
+image/tiff=org.gnome.Loupe.desktop
+image/vnd.microsoft.icon=org.gnome.Loupe.desktop
+
+# Archives: File Roller
+application/zip=org.gnome.FileRoller.desktop
+application/vnd.rar=org.gnome.FileRoller.desktop
+application/x-7z-compressed=org.gnome.FileRoller.desktop
+application/x-tar=org.gnome.FileRoller.desktop
+application/gzip=org.gnome.FileRoller.desktop
+application/x-compressed-tar=org.gnome.FileRoller.desktop
+application/x-xz=org.gnome.FileRoller.desktop
+application/x-xz-compressed-tar=org.gnome.FileRoller.desktop
+application/zstd=org.gnome.FileRoller.desktop
+application/x-zstd-compressed-tar=org.gnome.FileRoller.desktop
+application/x-bzip2=org.gnome.FileRoller.desktop
+application/x-bzip2-compressed-tar=org.gnome.FileRoller.desktop
+application/vnd.debian.binary-package=org.gnome.FileRoller.desktop
+
+# Office: LibreOffice
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop
+application/msword=libreoffice-writer.desktop
+application/vnd.oasis.opendocument.text=libreoffice-writer.desktop
+application/rtf=libreoffice-writer.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=libreoffice-impress.desktop
+application/vnd.ms-powerpoint=libreoffice-impress.desktop
+application/vnd.oasis.opendocument.presentation=libreoffice-impress.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop
+application/vnd.ms-excel=libreoffice-calc.desktop
+application/vnd.oasis.opendocument.spreadsheet=libreoffice-calc.desktop
+text/csv=libreoffice-calc.desktop
+
+# Plain text and config: Text Editor
+text/plain=org.gnome.TextEditor.desktop;com.microsoft.VSCode.desktop;
+text/x-log=org.gnome.TextEditor.desktop;com.microsoft.VSCode.desktop;
+application/json=org.gnome.TextEditor.desktop;com.microsoft.VSCode.desktop;
+application/xml=org.gnome.TextEditor.desktop;com.microsoft.VSCode.desktop;
+application/yaml=org.gnome.TextEditor.desktop;com.microsoft.VSCode.desktop;
+application/toml=org.gnome.TextEditor.desktop;com.microsoft.VSCode.desktop;
+
+# Source code: VS Code
+text/x-csrc=com.microsoft.VSCode.desktop
+text/x-chdr=com.microsoft.VSCode.desktop
+text/x-c++src=com.microsoft.VSCode.desktop
+text/x-c++hdr=com.microsoft.VSCode.desktop
+text/x-python=com.microsoft.VSCode.desktop
+text/rust=com.microsoft.VSCode.desktop
+text/x-go=com.microsoft.VSCode.desktop
+text/x-java=com.microsoft.VSCode.desktop
+text/x-kotlin=com.microsoft.VSCode.desktop
+text/x-lua=com.microsoft.VSCode.desktop
+text/javascript=com.microsoft.VSCode.desktop
+text/css=com.microsoft.VSCode.desktop
+text/x-scss=com.microsoft.VSCode.desktop
+text/x-shellscript=com.microsoft.VSCode.desktop
+application/x-fishscript=com.microsoft.VSCode.desktop
+application/sql=com.microsoft.VSCode.desktop
+text/x-asm=com.microsoft.VSCode.desktop
+text/x-patch=com.microsoft.VSCode.desktop
+text/x-cmake=com.microsoft.VSCode.desktop
+text/x-dockerfile=com.microsoft.VSCode.desktop
+text/x-tex=com.microsoft.VSCode.desktop
+text/x-vhdl=com.microsoft.VSCode.desktop
+text/x-verilog=com.microsoft.VSCode.desktop
+text/x-svsrc=com.microsoft.VSCode.desktop
+# shared-mime-info misreads .ts (Qt Linguist), .tsx (Tiled) and .mdx (Genesis ROM)
+text/vnd.trolltech.linguist=com.microsoft.VSCode.desktop
+application/x-tiled-tsx=com.microsoft.VSCode.desktop
+application/x-genesis-32x-rom=com.microsoft.VSCode.desktop
+
+# Video and audio: mpv
+video/mp4=mpv.desktop
+video/webm=mpv.desktop
+video/matroska=mpv.desktop
+video/x-matroska=mpv.desktop
+video/vnd.avi=mpv.desktop
+video/quicktime=mpv.desktop
+audio/mpeg=mpv.desktop
+audio/flac=mpv.desktop
+audio/ogg=mpv.desktop
+audio/vnd.wave=mpv.desktop
+audio/mp4=mpv.desktop
+
+# Captures: Wireshark
+application/vnd.tcpdump.pcap=org.wireshark.Wireshark.desktop
+application/x-pcapng=org.wireshark.Wireshark.desktop
+
+# Packet Tracer
+x-scheme-handler/pttp=packettracer-ptsa.desktop
+application/x-pka=packettracer.desktop
+application/x-pkt=packettracer.desktop
+application/x-pkz=packettracer.desktop
+application/x-pks=packettracer.desktop
+application/x-pksz=packettracer.desktop

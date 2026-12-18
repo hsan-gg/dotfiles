@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Packet Tracer (login handler)
+Comment=Handles pttp:// links from the browser sign-in
+Exec=env HOME=/home/usr/.local/share/packettracer QT_QPA_PLATFORM=xcb /usr/sbin/packettracer -uri=%u
+Icon=packettracer
+Terminal=false
+NoDisplay=true
+MimeType=x-scheme-handler/pttp;

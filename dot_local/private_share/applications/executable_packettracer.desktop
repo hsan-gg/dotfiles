@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Packet Tracer
+Comment=Cisco network simulator
+# xcb: the AppImage only bundles X11. HOME: PT keeps its data in $HOME/pt, which keeps it out of ~.
+Exec=env HOME=/home/usr/.local/share/packettracer QT_QPA_PLATFORM=xcb /usr/sbin/packettracer %f
+Icon=packettracer
+Terminal=false
+StartupNotify=true
+StartupWMClass=PacketTracer
+Categories=Education;
+MimeType=application/x-pkt;application/x-pka;application/x-pkz;application/x-pks;application/x-pksz;
