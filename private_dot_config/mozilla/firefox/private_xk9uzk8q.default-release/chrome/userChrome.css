@@ -1,0 +1,5 @@
+/* niri tiles never count as "maximized", so Firefox keeps the window-drag
+   spacer left of the tabs. Remove it. */
+.titlebar-spacer[type="pre-tabs"] {
+  display: none !important;
+}

@@ -1,4 +1,8 @@
 {
+  "env": {
+    "SUDO_ASKPASS": "/home/usr/.local/bin/askpass-kitty",
+    "LAST30DAYS_MEMORY_DIR": "/home/usr/Documents/research/last30days"
+  },
   "attribution": {
     "commit": "",
     "pr": ""
@@ -19,6 +23,7 @@
     ],
     "defaultMode": "bypassPermissions"
   },
+  "model": "opus",
   "hooks": {
     "Stop": [
       {
@@ -97,7 +102,9 @@
     "ffuf-web-fuzzing@skills-curated": false,
     "ghidra-headless@skills-curated": false,
     "planning-with-files@planning-with-files": false,
-    "superpowers@superpowers-marketplace": false
+    "superpowers@superpowers-marketplace": false,
+    "mattpocock-skills@claude-plugins-official": true,
+    "figma@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "ecc": {
@@ -302,10 +309,5 @@
       "**Trusted repo**: The user's own git repositories under /home/usr/Projects",
       "**Org-specific CLIs**: None configured"
     ]
-  },
-  "env": {
-    "SUDO_ASKPASS": "/home/usr/.local/bin/askpass-kitty",
-    "LAST30DAYS_MEMORY_DIR": "/home/usr/Documents/research/last30days"
-  },
-  "model": "opus"
+  }
 }

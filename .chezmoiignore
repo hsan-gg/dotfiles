@@ -4,3 +4,4 @@ pkglist-aur.txt
 README.md
 bootstrap.sh
 system
+tests
