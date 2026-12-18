@@ -28,7 +28,3 @@ paru -S --needed - < ~/.local/share/chezmoi/pkglist-aur.txt
 ```
 
 Review `chezmoi diff` before `--apply` on a machine that already has configs.
-
-## License
-
-MIT
