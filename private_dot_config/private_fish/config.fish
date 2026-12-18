@@ -15,8 +15,10 @@ abbr gp "git push"
 abbr gcm "git commit -m"
 
 # Aliases (Traditional wrapper functions)
-alias ll "ls -lah"
-alias la "ls -A"
+alias ls "eza --icons --group-directories-first"
+alias ll "eza -lah --icons --git --group-directories-first"
+alias la "eza -a --icons --group-directories-first"
+alias lt "eza --tree --level=2 --icons"
 
 function packettracer
     set -x QT_QPA_PLATFORM xcb
@@ -46,13 +48,16 @@ if status is-interactive
     type -q atuin;    and atuin init fish --disable-up-arrow | source
     type -q starship; and starship init fish | source
 
-    if type -q eza
-        alias ls "eza --icons --group-directories-first"
-        alias ll "eza -lah --icons --git"
-        alias tree "eza --tree --icons"
-    end
     abbr lg lazygit
     abbr gd "git diff"
     abbr gl "git log --oneline --graph -20"
 end
-...
+
+alias ghidra ghidra-wayland
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/usr/.local/bin" $PATH
+
+# sudo -A: floating kitty password prompt (niri rule app-id="askpass")
+set -gx SUDO_ASKPASS ~/.local/bin/askpass-kitty

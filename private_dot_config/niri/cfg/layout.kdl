@@ -3,7 +3,8 @@
 // https://niri-wm.github.io/niri/Configuration:-Layout
 
 	layout {
-		gaps 4 // Gap between windows
+		gaps 2 // Gap between windows
+		focus-ring { width 1; } // thinner than the gap, so the ring never touches a neighbour
 		center-focused-column "never" // Don’t auto-center focused column
 
 		preset-column-widths {

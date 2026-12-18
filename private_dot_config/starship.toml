@@ -1,4 +1,33 @@
-# Starship prompt config
+"$schema" = 'https://starship.rs/config-schema.json'
 
+# Minimal and soft: path and git on one line, the prompt symbol on the next.
+# Colors are terminal palette names, so they follow noctalia's wallpaper theme.
+format = """
+$directory$git_branch$git_status$cmd_duration
+$character"""
+
+[directory]
+style = "blue"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[$branch]($style) "
+style = "bright-black"
+
+[git_status]
+format = "[$all_status$ahead_behind]($style) "
+style = "bright-black"
+
+[cmd_duration]
+format = "[$duration]($style)"
+style = "bright-black"
+
+[character]
+success_symbol = "[❯](purple)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](purple)"
+
+# Hide the AWS profile/region segment.
 [aws]
 disabled = true

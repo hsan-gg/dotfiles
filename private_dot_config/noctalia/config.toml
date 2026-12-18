@@ -2,8 +2,10 @@
 ui_scale = 1.2500000111758709
 
 [bar.default]
+background_opacity = 1.0
 capsule = true
-center = [ "group:g3", "workspaces" ]
+capsule_fill = "surface_container_low"
+center = [ "group:g3" ]
 end = [ "group:g4", "session" ]
 margin_edge = 0
 margin_ends = 0
@@ -14,38 +16,17 @@ radius = 0
 radius_bottom_left = 20
 radius_bottom_right = 19
 scale = 1.2000000104308128
-start = [ "launcher", "wallpaper", "notifications" ]
+start = [ "launcher", "workspaces", "wallpaper" ]
 thickness = 30
 widget_spacing = 10
 
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_variant"
-    id = "g1"
-    members = [ "clock", "date" ]
-    opacity = 1.0
-    padding = 6.0
 
     [[bar.default.capsule_group]]
     accordion = false
     accordion_direction = "end"
-    border_width = 1.0
+    border_width = 0.0
     enabled = true
-    fill = "surface_variant"
-    id = "g2"
-    members = [ "temp", "cpu", "network_tx", "network_rx" ]
-    opacity = 1.0
-    padding = 8.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_variant"
+    fill = "surface_container_low"
     id = "g3"
     members = [ "clock", "date" ]
     opacity = 1.0
@@ -54,13 +35,13 @@ widget_spacing = 10
     [[bar.default.capsule_group]]
     accordion = false
     accordion_direction = "end"
-    border_width = 1.0
+    border_width = 0.0
     enabled = true
-    fill = "surface_variant"
+    fill = "surface_container_low"
     id = "g4"
     members = [ "temp", "ram", "cpu", "network_rx", "network_tx" ]
     opacity = 1.0
-    padding = 6.0
+    padding = 8.0
 
 [location]
 address = "Sfax, Tunisia"
@@ -124,7 +105,7 @@ source = "wallpaper"
 wallpaper_scheme = "soft"
 
     [theme.templates]
-    builtin_ids = [ "alacritty", "btop", "kitty", "niri" ]
+    builtin_ids = [ "alacritty", "btop", "kitty", "niri", "gtk3", "gtk4", "qt", "cava" ]
 
 [wallpaper]
 directory = "/home/usr/Pictures/Wallpapers"
@@ -152,9 +133,6 @@ timezone = "Africa/Tunis"
 
 [widget.control-center]
 enabled = false
-
-[widget.cpu]
-scale = 0.90000000000000013
 
 [widget.date]
 format = "{:%b %d }"
