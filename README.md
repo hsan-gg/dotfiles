@@ -13,19 +13,25 @@ Arch Linux desktop on the niri Wayland compositor with the noctalia shell. Manag
 | Scripts | `aur-check` (CVE and AUR risk audit of installed packages), `askpass-kitty` (graphical sudo prompt) |
 | Claude Code | settings, rules, agents and commands (`.claude`) |
 | Packages | `pkglist.txt` (official repos), `pkglist-aur.txt` (AUR) |
+| System | `system/etc`: Apple keyboard Fn keys, GRUB (dual boot), reflector mirrors |
 
-## Install
+## Install on a new PC
 
-```sh
-sudo pacman -S --needed chezmoi
-chezmoi init --apply hsan-gg
-```
-
-Packages:
+After `archinstall` (btrfs, GRUB), logged in as the user:
 
 ```sh
-sudo pacman -S --needed - < ~/.local/share/chezmoi/pkglist.txt
-paru -S --needed - < ~/.local/share/chezmoi/pkglist-aur.txt
+sudo pacman -S --needed git
+git clone https://github.com/hsan-gg/dotfiles ~/.local/share/chezmoi
+~/.local/share/chezmoi/bootstrap.sh
 ```
 
-Review `chezmoi diff` before `--apply` on a machine that already has configs.
+`bootstrap.sh` installs paru, applies the dotfiles (after showing `chezmoi diff`), installs both package lists, copies `system/etc`, enables services and the firewall, adds the user to `docker` and `wireshark`, sets fish as the login shell and the GTK theme. Every step is safe to re-run.
+
+## Manual steps
+
+- SSH key: restore `~/.ssh/id_ed25519` from backup (it signs commits), then `gh auth login`.
+- Snapper: `sudo snapper -c root create-config /` and `-c home create-config /home`.
+- GRUB theme: copy `CRT-TV` to `/boot/grub/themes/`, then `sudo grub-mkconfig -o /boot/grub/grub.cfg`.
+- Packet Tracer: the `packettracer` AUR package needs the `.deb` from Cisco NetAcad (login) in its build folder.
+- NVIDIA GPU only: `sudo systemctl enable nvidia-suspend nvidia-hibernate nvidia-resume`.
+- Log out and back in for the new groups and shell.
