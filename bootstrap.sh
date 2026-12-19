@@ -27,6 +27,11 @@ sudo pacman -S --needed - < "$repo/pkglist.txt"
 # No --noconfirm: paru shows each PKGBUILD for review before building.
 paru -S --needed - < "$repo/pkglist-aur.txt"
 
+echo '==> Claude Code setup (separate repo)'
+claude_repo="$HOME/.local/share/claude-setup"
+[ -d "$claude_repo/.git" ] || git clone https://github.com/hsan-gg/claude-setup "$claude_repo"
+"$claude_repo/pc/install.sh"
+
 echo '==> system files'
 sudo install -Dm644 "$repo/system/etc/modprobe.d/hid_apple.conf" /etc/modprobe.d/hid_apple.conf
 sudo install -Dm644 "$repo/system/etc/default/grub" /etc/default/grub

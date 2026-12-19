@@ -11,7 +11,7 @@ Arch Linux desktop on the niri Wayland compositor with the noctalia shell. Manag
 | Editor | Neovim (`.config/nvim`), clangd, clang-format |
 | Projects | `proj new <name> [personal\|learning\|work]`: git repo with README and .gitignore; global gitleaks pre-commit hook (`.gitconfig`) |
 | Scripts | `aur-check` (CVE and AUR risk audit of installed packages), `askpass-kitty` (graphical sudo prompt) |
-| Claude Code | settings, rules, agents and commands (`.claude`) |
+| Claude Code | not here: [hsan-gg/claude-setup](https://github.com/hsan-gg/claude-setup) (installed by `bootstrap.sh`) |
 | Packages | `pkglist.txt` (official repos), `pkglist-aur.txt` (AUR) |
 | System | `system/etc`: Apple keyboard Fn keys, GRUB (dual boot), reflector mirrors |
 
