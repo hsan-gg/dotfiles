@@ -29,8 +29,12 @@ paru -S --needed - < "$repo/pkglist-aur.txt"
 
 echo '==> Claude Code setup (separate repo)'
 claude_repo="$HOME/.local/share/claude-setup"
-[ -d "$claude_repo/.git" ] || git clone https://github.com/hsan-gg/claude-setup "$claude_repo"
-"$claude_repo/pc/install.sh"
+# private repo: needs the SSH key or gh auth (see Manual steps); skipped until then
+if [ -d "$claude_repo/.git" ] || git clone git@github.com:hsan-gg/claude-setup.git "$claude_repo"; then
+    "$claude_repo/pc/install.sh"
+else
+    echo 'skip: restore the SSH key, then rerun bootstrap.sh for the Claude setup'
+fi
 
 echo '==> system files'
 sudo install -Dm644 "$repo/system/etc/modprobe.d/hid_apple.conf" /etc/modprobe.d/hid_apple.conf
