@@ -27,15 +27,6 @@ sudo pacman -S --needed - < "$repo/pkglist.txt"
 # No --noconfirm: paru shows each PKGBUILD for review before building.
 paru -S --needed - < "$repo/pkglist-aur.txt"
 
-echo '==> Claude Code setup (separate repo)'
-claude_repo="$HOME/Projects/personal/claude-setup"
-# private repo: needs the SSH key or gh auth (see Manual steps); skipped until then
-if [ -d "$claude_repo/.git" ] || { mkdir -p "$(dirname "$claude_repo")" && git clone git@github.com:hsan-gg/claude-setup.git "$claude_repo"; }; then
-    "$claude_repo/install.sh"
-else
-    echo 'skip: restore the SSH key, then rerun bootstrap.sh for the Claude setup'
-fi
-
 echo '==> system files'
 sudo install -Dm644 "$repo/system/etc/modprobe.d/hid_apple.conf" /etc/modprobe.d/hid_apple.conf
 sudo install -Dm644 "$repo/system/etc/default/grub" /etc/default/grub
