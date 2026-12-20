@@ -8,3 +8,4 @@ tests
 # CTF and hackathon setup stays local (~/Projects), never in this repo
 .config/fish/functions/ctf.fish
 .config/fish/functions/hack.fish
+LICENSE
