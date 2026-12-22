@@ -17,7 +17,7 @@ if ! command -v paru >/dev/null; then
 fi
 
 echo '==> dotfiles'
-[ -d "$repo/.git" ] || chezmoi init hsan-gg
+[ -d "$repo/.git" ] || chezmoi init hsandev
 chezmoi diff | less -R
 read -rp 'Apply these dotfiles? [y/N] ' ok
 [ "$ok" = y ] && chezmoi apply

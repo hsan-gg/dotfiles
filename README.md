@@ -20,7 +20,7 @@ After `archinstall` (btrfs, GRUB), logged in as the user:
 
 ```sh
 sudo pacman -S --needed git
-git clone https://github.com/hsan-gg/dotfiles ~/.local/share/chezmoi
+git clone https://github.com/hsandev/dotfiles ~/.local/share/chezmoi
 ~/.local/share/chezmoi/bootstrap.sh
 ```
 
